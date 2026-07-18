@@ -25,6 +25,7 @@
     --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; }
   body {
     font-family: var(--font);
     background: var(--bg);
@@ -33,6 +34,7 @@
     -webkit-text-size-adjust: 100%;
   }
   .container {
+    width: 90%;
     max-width: 680px;
     margin: 0 auto;
     padding: 16px 14px 60px;
@@ -66,7 +68,12 @@
     gap: 12px;
     margin-bottom: 14px;
   }
-  .row > div { flex: 1; }
+  .row > div { flex: 1; min-width: 0; }
+  .row-fields {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .row-fields > div { min-width: 100px; flex: 1 1 100px; }
   input[type="number"], input[type="text"], input[type="datetime-local"], textarea {
     width: 100%;
     font-size: 1.25rem;
@@ -255,11 +262,18 @@
     align-items: center;
     gap: 10px;
   }
+  .pager-bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
   .pager-btn {
     font-size: 1rem;
     font-weight: 600;
     padding: 8px 16px;
     border-radius: 10px;
+    white-space: nowrap;
   }
   .pager-btn:disabled {
     opacity: .4;
@@ -270,6 +284,12 @@
     color: var(--muted);
     min-width: 80px;
     text-align: center;
+  }
+  .pager-total {
+    font-size: .9rem;
+    font-weight: bold;
+    color: var(--muted);
+    margin-left: 6px;
   }
   .pager-size {
     font-size: .95rem;
@@ -381,19 +401,185 @@
     font-family: var(--font);
     margin-bottom: 12px;
   }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .header > div:first-child { flex: 1; }
+  .theme-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .theme-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color .15s;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  .theme-dropdown {
+    position: absolute;
+    top: 46px;
+    right: 0;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.15);
+    overflow: hidden;
+    z-index: 20;
+    min-width: 140px;
+  }
+  .theme-option {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    background: none;
+    font-size: 1rem;
+    font-family: var(--font);
+    text-align: left;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .theme-option:hover { background: var(--bg); }
+  .theme-option.active { font-weight: 700; color: var(--accent); }
+
+  /* Тёмная тема */
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --danger: #f87171;
+    --danger-bg: #2d1b1b;
+    --danger-border: #7f1d1d;
+    --green: #4ade80;
+    --green-bg: #14332a;
+    --border: #334155;
+  }
+  body.dark .entry { background: var(--card); }
+  body.dark input, body.dark textarea, body.dark select {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  body.dark input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+  body.dark .toggle-group button { background: var(--card); color: var(--muted); border-color: var(--border); }
+  body.dark .toggle-group button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  body.dark .seg-night { background: #e2e8f0; color: #1e293b; }
+  body.dark .info-banner { background: #1e3a5f; color: #93c5fd; }
+  body.dark .btn-secondary { background: #334155; color: var(--text); }
+  body.dark .pager-btn { background: var(--card); color: var(--text); border: 2px solid var(--border); }
+  body.dark .pager-btn:disabled { border-color: var(--border); }
+  body.dark .avg-day-card, body.dark .avg-card, body.dark .avg-trend { border-color: var(--border); }
+  body.dark .chart-tooltip { background: rgba(15, 23, 42, .95); }
+  body.dark .chart-tooltip::after { border-top-color: rgba(15, 23, 42, .95); }
+  body.dark svg rect { fill: var(--card); }
+  body.dark .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .theme-sep {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+  }
+  .theme-group {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+  }
+  .theme-group .theme-option {
+    flex: 1;
+    text-align: center;
+    border-radius: 8px;
+    font-size: .9rem;
+    padding: 8px 6px;
+  }
+  .theme-group .theme-option:not(.active) {
+    background: transparent;
+  }
+
+  /* Компактная тема */
+  body.compact .container { padding: 10px 10px 40px; }
+  body.compact .card { padding: 14px 12px; margin-bottom: 10px; }
+  body.compact h1 { font-size: 1.4rem; padding: 10px 0 4px; }
+  body.compact .subtitle { font-size: .9rem; margin-bottom: 10px; }
+  body.compact .section-title { font-size: 1.15rem; margin-bottom: 10px; }
+  body.compact label { font-size: .95rem; margin-bottom: 3px; }
+  body.compact .row { gap: 8px; margin-bottom: 8px; }
+  body.compact input[type="number"],
+  body.compact input[type="text"],
+  body.compact input[type="datetime-local"],
+  body.compact textarea {
+    font-size: 1rem;
+    padding: 8px 10px;
+  }
+  body.compact input[type="datetime-local"] { font-size: .9rem; }
+  body.compact textarea { min-height: 36px; }
+  body.compact .btn { font-size: 1.1rem; padding: 12px; border-radius: 10px; }
+  body.compact .btn-secondary { font-size: 1rem; padding: 10px; }
+  body.compact .btn-danger { font-size: .95rem; padding: 10px; }
+  body.compact .toggle-group button { font-size: 1rem; padding: 9px 4px; }
+  body.compact .seg-toggle button { font-size: .85rem; padding: 8px 4px; }
+  body.compact .entry { padding: 10px 12px; margin-bottom: 6px; }
+  body.compact .entry-bp { font-size: 1.2rem; }
+  body.compact .entry-date { font-size: .85rem; }
+  body.compact .entry-meta { font-size: .9rem; }
+  body.compact .entry-note { font-size: .9rem; }
+  body.compact .avg-day-card { padding: 6px 3px; }
+  body.compact .avg-day-val { font-size: .95rem; }
+  body.compact .avg-day-date { font-size: .7rem; }
+  body.compact .avg-val { font-size: 1.15rem; }
+  body.compact .avg-sub { font-size: .8rem; }
+  body.compact .pager-btn { font-size: .9rem; padding: 6px 12px; }
+  body.compact .pager-total { font-size: .8rem; }
+  body.compact .settings-row { gap: 8px; }
+  body.compact .settings-row label { font-size: .85rem; }
+  body.compact .settings-row input { font-size: .95rem; padding: 8px 10px; }
+  body.compact .info-banner { font-size: .85rem; padding: 8px 12px; }
+  body.compact .chart-tooltip { font-size: .8rem; padding: 6px 10px; }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>Дневник здоровья <span style="font-size:0.6em;color:var(--muted)">v2</span></h1>
-  <p class="subtitle">Записи хранятся только в этом браузере</p>
+  <div class="header">
+    <div>
+      <h1>Дневник здоровья <span style="font-size:0.6em;color:var(--muted)">v2</span></h1>
+      <p class="subtitle">Записи хранятся только в этом браузере</p>
+    </div>
+    <div class="theme-wrap">
+      <button class="theme-btn" id="themeBtn" title="Тема оформления">☀</button>
+      <div class="theme-dropdown hidden" id="themeDropdown">
+        <div class="theme-group">
+          <button class="theme-option active" data-theme="light">☀ Светлая</button>
+          <button class="theme-option" data-theme="dark">🌙 Тёмная</button>
+        </div>
+        <div class="theme-sep"></div>
+        <div class="theme-group">
+          <button class="theme-option active" data-compact="false">Обычная</button>
+          <button class="theme-option" data-compact="true">Компактная</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Форма ввода -->
   <div class="card">
     <label for="dt">Дата и время</label>
     <input type="datetime-local" id="dt">
 
-    <div class="row" style="margin-top: 14px;">
+    <div class="row row-fields" style="margin-top: 14px;">
       <div>
         <label for="sys">Верхнее</label>
         <input type="number" id="sys" inputmode="numeric" placeholder="120">
@@ -406,9 +592,6 @@
         <label for="pulse">Пульс</label>
         <input type="number" id="pulse" inputmode="numeric" placeholder="70">
       </div>
-    </div>
-
-    <div class="row">
       <div>
         <label for="weight">Вес, кг</label>
         <input type="number" id="weight" inputmode="decimal" step="0.1" placeholder="75.5">
@@ -474,14 +657,17 @@
         <span id="pageInfo" class="pager-info"></span>
         <button class="btn pager-btn" id="nextPage">Вперёд ›</button>
       </div>
-      <label class="pager-size">Показывать:
-        <select id="pageSize">
-          <option value="5">5</option>
-          <option value="10">10</option>
-          <option value="20">20</option>
-          <option value="50">50</option>
-        </select>
-      </label>
+      <div class="pager-bottom">
+        <span id="totalEntries" class="pager-total"></span>
+        <label class="pager-size">Показывать:
+          <select id="pageSize">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </label>
+      </div>
     </div>
   </div>
 
@@ -532,9 +718,62 @@
 
   var STORAGE_KEY = "bp_entries";
   var SETTINGS_KEY = "bp_settings";
+  var THEME_KEY = "bp_theme";
+  var COMPACT_KEY = "bp_compact";
   var chartRange = "day";
   var chartMetrics = ["bp"];
   var chartSegment = "all";
+
+  // ---------- Тема ----------
+  var savedTheme = localStorage.getItem(THEME_KEY) || "light";
+  var savedCompact = localStorage.getItem(COMPACT_KEY) === "true";
+  if (savedTheme === "dark") document.body.classList.add("dark");
+  if (savedCompact) document.body.classList.add("compact");
+
+  var themeBtn = document.getElementById("themeBtn");
+  var themeDropdown = document.getElementById("themeDropdown");
+
+  function applyThemeIcon() {
+    themeBtn.textContent = document.body.classList.contains("dark") ? "\u{1F319}" : "\u2600";
+    var isCompact = document.body.classList.contains("compact");
+    document.querySelectorAll("[data-theme]").forEach(function(o) {
+      var t = o.getAttribute("data-theme");
+      o.classList.toggle("active", (t === "dark") === document.body.classList.contains("dark"));
+    });
+    document.querySelectorAll("[data-compact]").forEach(function(o) {
+      o.classList.toggle("active", o.getAttribute("data-compact") === String(isCompact));
+    });
+  }
+  applyThemeIcon();
+
+  themeBtn.addEventListener("click", function(e) {
+    e.stopPropagation();
+    themeDropdown.classList.toggle("hidden");
+  });
+
+  document.querySelectorAll("[data-theme]").forEach(function(opt) {
+    opt.addEventListener("click", function() {
+      var theme = opt.getAttribute("data-theme");
+      document.body.classList.toggle("dark", theme === "dark");
+      localStorage.setItem(THEME_KEY, theme);
+      applyThemeIcon();
+      themeDropdown.classList.add("hidden");
+    });
+  });
+
+  document.querySelectorAll("[data-compact]").forEach(function(opt) {
+    opt.addEventListener("click", function() {
+      var compact = opt.getAttribute("data-compact") === "true";
+      document.body.classList.toggle("compact", compact);
+      localStorage.setItem(COMPACT_KEY, compact);
+      applyThemeIcon();
+      themeDropdown.classList.add("hidden");
+    });
+  });
+
+  document.addEventListener("click", function() {
+    themeDropdown.classList.add("hidden");
+  });
 
   var SEG_INFO = {
     morning:   { label: "Утро",  cls: "seg-morning",   color: "#d97706", emoji: "🌅" },
@@ -996,11 +1235,18 @@
 
     entriesDiv.innerHTML = html;
 
-    if (totalPages > 1) {
+    if (entries.length > 0) {
       entryPager.classList.remove("hidden");
-      pageInfo.textContent = currentPage + " / " + totalPages;
-      prevPageBtn.disabled = (currentPage >= totalPages);
-      nextPageBtn.disabled = (currentPage <= 1);
+      totalEntries.textContent = "Всего: " + entries.length;
+      if (totalPages > 1) {
+        pageInfo.textContent = currentPage + " / " + totalPages;
+        prevPageBtn.disabled = (currentPage >= totalPages);
+        nextPageBtn.disabled = (currentPage <= 1);
+      } else {
+        pageInfo.textContent = "";
+        prevPageBtn.disabled = true;
+        nextPageBtn.disabled = true;
+      }
     } else {
       entryPager.classList.add("hidden");
     }
